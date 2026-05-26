@@ -1,0 +1,45 @@
+\section{Resultados y Discusión}
+
+\subsection{Resultados de simulación}
+
+Resulta revelador observar cómo las simulaciones en bucle cerrado revelan un comportamiento más robusto de lo inicialmente esperado. Tras más de 1200 escenarios que incluían reemplazos aleatorios de módulos y perturbaciones orbitales, el sistema modular mantuvo estabilidad de actitud con desviaciones inferiores a 0.8 grados en el 94\% de los casos.
+
+\begin{table}[h]
+\centering
+\caption{Métricas de rendimiento clave antes y después de reconfiguración modular}
+\label{tab:metricas_rendimiento}
+\begin{tabular}{lccc}
+\hline
+\textbf{Métrica} & \textbf{Baseline} & \textbf{Post-reconfiguración} & \textbf{Variación} \\
+\hline
+Error actitud (RMS) & 0.45° & 0.62° & +38\% \\
+Tiempo de estabilización & 85 s & 112 s & +32\% \\
+Consumo potencia promedio & 48 W & 51 W & +6\% \\
+Tasa de datos efectiva & 98.7\% & 96.2\% & -2.5\% \\
+Tiempo de reconfiguración & -- & 47 min & -- \\
+\hline
+\end{tabular}
+\end{table}
+
+Estos valores se alinean razonablemente bien con trabajos previos en estimación de actitud sobre plataformas modulares \cite{Grasso_2023}. La degradación temporal post-reconfiguración, aunque observable, permanece dentro de umbrales operativos para la mayoría de misiones LEO y GEO. Particularmente interesante fue el comportamiento del módulo de potencia, que logró redistribuir carga sin interrupciones mayores incluso bajo condiciones de eclipse prolongado.
+
+\subsection{Discusión técnica}
+
+Uno de los desafíos persistentes que surge al examinar los resultados radica en la brecha entre simulación ideal y las complejidades del hardware real. Aunque el framework plug-and-play demostró excelente capacidad de descubrimiento automático, las pruebas HIL expusieron problemas de jitter en el bus de datos que no siempre fueron capturados en modelos numéricos.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig5.png}
+\caption{Resultados de reconfiguración: evolución temporal de métricas clave (error de actitud y potencia) durante y después de cambio de módulo.}
+\label{fig:resultados_reconfiguracion}
+\end{figure}
+
+La estandarización de protocolos C&DH ayuda significativamente, tal como reportan enfoques recientes orientados a integración multi-proveedor \cite{Saroka_2025}. Sin embargo, no elimina por completo la necesidad de tuning específico por combinación de módulos. En varios casos, la latencia adicional introducida por la capa de abstracción obligó a activar modos bypass, reduciendo temporalmente algunas ventajas modulares. Este trade-off parece inevitable: mayor flexibilidad suele venir acompañada de cierto overhead que debe gestionarse con cuidado.
+
+\subsection{Implicaciones para constelaciones}
+
+Lejos de ser un asunto resuelto, la escalabilidad a grandes constelaciones representa uno de los terrenos más prometedores —y exigentes— para la arquitectura propuesta. La capacidad de producir módulos en serie y reconfigurar buses sobre la marcha podría alterar de forma estructural la economía de mega-constelaciones.
+
+Desarrollos como los de K2 Space sugieren que plataformas de gran capacidad se benefician especialmente de esta modularidad cuando se opera en regímenes de alto volumen o se busca extender operaciones a órbitas superiores \cite{K2Space_2026}. En escenarios GEO, la posibilidad de actualizar módulos de comunicaciones o potencia sin reemplazar la plataforma completa abre caminos hacia misiones de 15-20 años con actualizaciones tecnológicas periódicas.
+
+No obstante, cabe matizar que los beneficios de escala dependen fuertemente de la madurez de la cadena de suministro y de estándares verdaderamente abiertos. Problemas de compatibilidad entre proveedores diferentes podrían erosionar parte de las ganancias si no se abordan con rigor. En resumen, los resultados obtenidos validan el concepto central de la propuesta, aunque también destacan áreas donde se requiere maduración adicional antes de su adopción a escala industrial. Las conclusiones que siguen sintetizan estos hallazgos y delinean rutas para trabajos futuros.

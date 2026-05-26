@@ -1,0 +1,39 @@
+\section{Estado del Arte y Antecedentes}
+
+\subsection{Plataformas modulares comerciales}
+
+Resulta revelador observar cómo el mercado ha respondido con rapidez a la presión por reducir plazos y costos. Empresas como EnduroSat y Apex Space han impulsado buses productizados que rompen con el paradigma de desarrollo bespoke. Sus plataformas enfatizan la estandarización de interfaces y la capacidad de integración rápida de payloads, permitiendo tasas de producción que hace una década parecían inalcanzables.
+
+Aunque prometedoras, estas soluciones comerciales tienden a mostrar limitaciones cuando se examinan de cerca. Muchas conservan cierto grado de rigidez en subsistemas críticos, especialmente en avionics y control térmico. No obstante, destacan por su enfoque práctico: priorizan manufactura en serie y certificación ágil sobre la máxima flexibilidad teórica. EnduroSat y Apex ilustran particularmente bien esta tendencia hacia buses “listos para volar” adaptados a constelaciones LEO, donde la velocidad de iteración define la competitividad \cite{EnduroSat_Apex_2026}.
+
+\subsection{Iniciativas Plug-and-Play}
+
+Uno de los desafíos persistentes al analizar arquitecturas avanzadas radica en lograr verdadera interoperabilidad entre módulos desarrollados por equipos independientes. Las iniciativas plug-and-play buscaron precisamente resolver este cuello de botella mediante protocolos estandarizados de comunicación y mecánica.
+
+Trabajos pioneros en estimación de actitud demuestran tanto el potencial como las dificultades prácticas. Grasso y colaboradores desarrollaron algoritmos reutilizables que funcionan sobre buses modulares, logrando precisión aceptable incluso tras reconfiguraciones. Sin embargo, sus resultados también revelan que el overhead computacional y los problemas de latencia en interfaces no siempre son triviales, especialmente bajo restricciones de potencia típicas de smallsats \cite{Grasso_2023}.
+
+Lejos de ser un asunto resuelto, estas iniciativas han sentado bases valiosas, aunque en muchos casos estudiados la implementación real sigue requiriendo ajustes significativos por misión. La experiencia acumulada sugiere que el verdadero valor del plug-and-play emerge cuando se aplica de forma selectiva en lugar de universal.
+
+\subsection{Reportes de estado del arte}
+
+Particularmente llamativo es el hecho de que los informes institucionales más recientes pintan un panorama mixto pero esperanzador. La madurez de ciertas tecnologías modulares contrasta con brechas todavía importantes en estandarización global y certificación para órbitas GEO.
+
+\begin{table}[h]
+\centering
+\caption{Comparativa de plataformas de buses modulares representativas}
+\label{tab:comparativa_buses_modulares}
+\begin{tabular}{lcccc}
+\hline
+\textbf{Plataforma} & \textbf{Enfoque Principal} & \textbf{Tiempo Integración} & \textbf{Reconfiguración} & \textbf{Aplicación Principal} \\
+\hline
+EnduroSat & Productizado & 4-8 meses & Media-Alta & LEO Constelaciones \\
+Apex Space & Alta capacidad & 6-10 meses & Alta & LEO/MEO \\
+LM 400 & Extensible MOSA & 9-15 meses & Media & Multi-órbita \\
+K2 Space & Mega-sat & 8-12 meses & Alta & LEO alto volumen \\
+\hline
+\end{tabular}
+\end{table}
+
+El más reciente State of the Art Small Spacecraft Technology ofrece una cobertura exhaustiva que sirve de referencia obligada. Sus análisis cuantitativos y cualitativos subrayan cómo las arquitecturas modulares están reduciendo barreras de entrada, aunque advierten sobre desafíos pendientes en confiabilidad a largo plazo y compatibilidad entre proveedores \cite{NASA_SoA_2025}.
+
+En conjunto, la literatura revela brechas claras: escasa profundización en trade-offs específicos LEO versus GEO, limitada información pública sobre costos reales de lifecycle y una estandarización todavía fragmentada. Estas observaciones motivan directamente la arquitectura propuesta en las secciones siguientes, que busca cerrar precisamente algunas de estas lagunas mediante un enfoque más integral y cuantitativo.

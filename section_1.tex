@@ -1,0 +1,48 @@
+\section{Introducción}
+
+\subsection{Antecedentes del problema}
+
+Aunque los enfoques tradicionales de diseño satelital han entregado misiones exitosas durante décadas, su rigidez estructural se ha convertido en una limitación cada vez más evidente. Plataformas monolíticas exigen ciclos de desarrollo largos y costosos, donde cualquier modificación tardía impacta el cronograma completo y eleva drásticamente los presupuestos. 
+
+Resulta particularmente llamativo observar cómo la explosión de constelaciones en LEO y la demanda de plataformas de larga duración en GEO han acentuado esta tensión. Mientras los costos de lanzamiento han descendido de forma notable, los gastos de integración, verificación y operaciones en órbita permanecen obstinadamente altos. Reportes recientes del estado del arte en tecnología de small spacecraft destacan precisamente esta brecha: las arquitecturas convencionales apenas logran escalar ante la necesidad de producción en serie y adaptabilidad operativa \cite{NASA_SoA_2025}.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig1.png}
+\caption{Evolución de los costos promedio de desarrollo e integración de buses satelitales (2015-2025). Fuente: elaboración propia basada en datos del estado del arte.}
+\label{fig:evolucion_costos}
+\end{figure}
+
+La Tabla 1 resume las diferencias estructurales más relevantes entre ambos paradigmas, estableciendo el punto de partida cuantitativo para el análisis posterior.
+
+\begin{table}[h]
+\centering
+\caption{Comparación entre diseños tradicionales y modulares de buses satelitales}
+\label{tab:comparacion_tradicional_modular}
+\begin{tabular}{lcc}
+\hline
+\textbf{Aspecto} & \textbf{Tradicional} & \textbf{Modular} \\
+\hline
+Tiempo de integración & 18-36 meses & 6-12 meses \\
+Costo recurrente (por unidad) & Alto & Reducido 40-60\% \\
+Capacidad de reconfiguración & Muy baja & Alta (plug-and-play) \\
+Mantenimiento en órbita & Prácticamente inviable & Factible vía servicing \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Objetivos e hipótesis}
+
+Uno de los desafíos persistentes que surge al analizar el ecosistema espacial actual radica en equilibrar ambición técnica con viabilidad económica. Este trabajo propone que una arquitectura de bus verdaderamente modular, fundamentada en interfaces estandarizadas y principios plug-and-play, puede transformar de manera sustancial tanto los costos como la resiliencia operativa en órbitas LEO y GEO.
+
+La hipótesis central sostiene que el diseño modular no solo reduce tiempos y costos de integración, sino que habilita capacidades de reconfiguración en tierra y mantenimiento en órbita que las plataformas rígidas simplemente no pueden ofrecer. Investigaciones recientes sobre on-orbit servicing refuerzan esta perspectiva, al posicionar la modularidad como elemento habilitador clave para la sostenibilidad y la extensión de vida útil de los activos espaciales \cite{Levchenko_2026}. 
+
+Lejos de tratarse de una optimización marginal, esta aproximación representa un cambio paradigmático que alinea la ingeniería satelital con prácticas probadas en otros sectores de alta tecnología.
+
+\subsection{Contribuciones principales}
+
+Particularmente revelador resulta el potencial que ofrecen las evaluaciones fundacionales de arquitecturas plug-and-play realizadas en la última década \cite{Stryker_PnPSat}. Sobre esa base, este artículo entrega tres contribuciones principales.
+
+En primer lugar, se presenta una arquitectura modular completa con interfaces mecánicas, eléctricas y de software claramente definidas, optimizada para ambos regímenes orbitales. En segundo lugar, se desarrolla un modelo de análisis de costos que cuantifica las ventajas en escenarios realistas de constelaciones y plataformas individuales. Por último, se discuten las implicaciones operativas y de sostenibilidad, incluyendo caminos hacia el servicing en órbita.
+
+El resto del artículo está organizado de la siguiente manera: la Sección 2 revisa el estado del arte, la Sección 3 detalla la arquitectura propuesta, la Sección 4 describe la metodología, la Sección 5 presenta el análisis económico-operativo, la Sección 6 discute resultados y limitaciones, y finalmente la Sección 7 recoge conclusiones junto con líneas de trabajo futuro.

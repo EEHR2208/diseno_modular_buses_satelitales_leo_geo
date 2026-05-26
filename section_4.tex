@@ -1,0 +1,46 @@
+\section{Metodología de Diseño e Implementación}
+
+\subsection{Metodología de sistemas modulares}
+
+Resulta revelador observar cómo los principios de ingeniería de sistemas modulares, cuando se aplican con rigor al dominio espacial, exigen un equilibrio delicado entre estandarización y optimización por misión. La metodología adoptada en este trabajo sigue un enfoque de diseño basado en módulos (MBD) adaptado de prácticas de producción mass-customized, donde cada componente se desarrolla como una unidad verificable independientemente \cite{Wang_Modular_2021}.
+
+El proceso comienza con la definición de requisitos funcionales a nivel de sistema, seguido de una descomposición en módulos con interfaces estrictamente especificadas. Posteriormente, se realiza un análisis de trade-offs que considera no solo rendimiento técnico sino también costos de ciclo de vida. La Eq. 1 presentada anteriormente surge directamente de esta etapa, permitiendo cuantificar el impacto de diferentes niveles de modularidad en el costo total.
+
+Aunque esta aproximación acelera el desarrollo, no está libre de desafíos. En la práctica, la propagación de requisitos a través de interfaces puede generar inconsistencias si no se gestiona con herramientas de modelado sistémico adecuadas. Por ello, se empleó un flujo iterativo que combina modelado SysML con revisiones cruzadas entre equipos de subsistemas.
+
+\subsection{Simulación y verificación}
+
+Uno de los desafíos persistentes al validar arquitecturas modulares radica en demostrar que la flexibilidad no compromete la confiabilidad. La estrategia de verificación aquí descrita combina simulación en bucle cerrado con pruebas de hardware-in-the-loop (HIL) progresivas.
+
+\begin{table}[h]
+\centering
+\caption{Requisitos clave de interfaces estandarizadas}
+\label{tab:requisitos_interfaces}
+\begin{tabular}{lcc}
+\hline
+\textbf{Interface} & \textbf{Requisito Principal} & \textbf{Parámetro Crítico} \\
+\hline
+Mecánica & Precisión de alineación & $\pm$0.1 mm \\
+Eléctrica (Potencia) & Voltaje regulado & 28 V $\pm$5\% \\
+Datos (Primaria) & Tasa y redundancia & 100 Mbps, dual \\
+Térmica & Transferencia de calor & $<10$ W/m²K \\
+\hline
+\end{tabular}
+\end{table}
+
+Inspirados en implementaciones pioneras de sistemas ADCS plug-and-play, se realizaron simulaciones que evalúan el comportamiento tras reemplazo de módulos \cite{Graven_PnP_2009}. Los escenarios incluyen fallos simulados, reconfiguraciones en vuelo y variaciones ambientales. Los resultados preliminares indican que, si bien la mayoría de las transiciones ocurren dentro de límites aceptables, ciertos modos de operación requieren algoritmos de compensación adicionales para mantener el desempeño nominal.
+
+\subsection{Consideraciones para LEO vs. GEO}
+
+Particularmente llamativo es el hecho de que las mismas características modulares exigen adaptaciones sustanciales según el régimen orbital objetivo. Mientras LEO prioriza minimización de masa y resistencia a radiación acumulada, GEO demanda mayor énfasis en estabilidad térmica y longevidad.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig3.png}
+\caption{Flujo de reconfiguración modular propuesto, desde detección de necesidad hasta validación post-integración.}
+\label{fig:flujo_reconfiguracion}
+\end{figure}
+
+Los bloques estructurales se basan en conceptos de marcos modulares probados, permitiendo variaciones en espesor de paneles y materiales según el entorno \cite{Miller_SpaceFrame}. En LEO, se favorecen configuraciones más ligeras con mayor número de módulos pequeños; en GEO, predomina el uso de módulos de mayor capacidad con redundancia reforzada en potencia y comunicaciones.
+
+Esta diferenciación no implica reinventar la arquitectura base, sino aplicar factores de escala y selección de componentes específicos. La experiencia acumulada en el equipo sugiere que mantener un núcleo común de interfaces reduce drásticamente los costos de desarrollo dual, aunque exige una disciplina estricta en la gestión de variantes. Las simulaciones comparativas realizadas confirman que la metodología propuesta escala de forma efectiva entre ambos regímenes, cerrando así el ciclo entre concepto y implementación práctica.

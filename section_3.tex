@@ -1,0 +1,37 @@
+\section{Arquitectura Modular Propuesta}
+
+\subsection{Módulos funcionales principales}
+
+Particularmente llamativo resulta el potencial que surge cuando se descompone el bus satelital en bloques funcionales independientes pero interconectables. La arquitectura aquí propuesta divide el sistema en seis módulos principales: estructura y mecanismos, generación y distribución de potencia, control térmico, avionics y procesamiento, comunicaciones, y módulo de interface con payload.
+
+Cada módulo se concibe como una unidad reemplazable con funcionalidad autónoma acotada. Inspirados en desarrollos de alta capacidad como los de K2 Space, estos bloques admiten escalabilidad tanto para misiones LEO de alto volumen como para plataformas GEO más exigentes en potencia y estabilidad \cite{K2Space_2026}. 
+
+La granularidad elegida busca equilibrar flexibilidad con complejidad de integración. Demasiados módulos pequeños elevan el overhead de interfaces; muy pocos anulan las ventajas de la modularidad. Después de múltiples iteraciones conceptuales, esta partición ha demostrado en simulaciones preliminares un compromiso razonable.
+
+\begin{equation}
+C_{total} = \sum_{i=1}^{n} (C_{mod_i} \cdot k_{adapt_i}) + C_{int} + C_{verif}
+\label{eq:modelo_costo_modular}
+\end{equation}
+
+donde $C_{mod_i}$ representa el costo base de cada módulo, $k_{adapt_i}$ el factor de adaptación por misión, $C_{int}$ el costo de integración y $C_{verif}$ el de verificación. Este modelo (Eq. 1) constituye la base cuantitativa del análisis económico desarrollado posteriormente.
+
+\subsection{Interfaces mecánicas y eléctricas}
+
+Uno de los desafíos persistentes que surge al diseñar sistemas modulares espaciales radica en definir interfaces que sean simultáneamente robustas y sencillas de conectar/desconectar. La propuesta adopta un enfoque inspirado en plataformas industriales maduras como la LM 400 de Lockheed Martin, que cumple con principios MOSA (Modular Open Systems Approach) \cite{Lockheed_LM400}.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig2.png}
+\caption{Diagrama esquemático de la arquitectura modular del bus propuesto, mostrando módulos principales e interfaces estandarizadas.}
+\label{fig:arquitectura_modular}
+\end{figure}
+
+Las interfaces mecánicas emplean conectores multipunto con guiado pasivo y mecanismos de bloqueo redundantes. Eléctricamente, se definen tres buses principales: potencia (28V regulado con backup), datos (SpaceWire y CAN redundantes) y señales discretas de sincronización. Esta combinación permite hot-swapping controlado en tierra y, potencialmente, operaciones de servicing en órbita. No obstante, cabe matizar que las tolerancias mecánicas en entornos de vibración de lanzamiento exigen verificaciones rigurosas que todavía representan un punto de atención.
+
+\subsection{Software y avionics plug-and-play}
+
+Resulta revelador observar cómo los avances en estandarización de comando y manejo de datos están cerrando la brecha que históricamente separaba el concepto modular de su implementación práctica. La capa de avionics propuesta incorpora un framework de middleware que permite el descubrimiento automático de módulos y la reconfiguración dinámica de rutas de datos.
+
+Siguiendo enfoques estandarizados recientes, el subsistema C&DH utiliza protocolos que facilitan la integración de unidades de diferentes proveedores sin recompilación mayor del software de vuelo \cite{Saroka_2025}. Cada módulo porta un descriptor XML/JSON que declara sus capacidades, requisitos de recursos y dependencias. El procesador central negocia recursos en tiempo de inicialización y durante reconfiguraciones.
+
+Esta aproximación no está exenta de riesgos. La latencia introducida por la capa de abstracción puede afectar misiones con requisitos de control en lazo cerrado muy ajustados. Por ello, se incorporan modos de operación bypass para casos críticos. En la práctica, el diseño busca entregar la mayor flexibilidad posible sin comprometer la confiabilidad demostrable exigida por misiones espaciales. Las secciones siguientes cuantifican en qué medida estos compromisos se traducen en ventajas operativas y económicas reales.

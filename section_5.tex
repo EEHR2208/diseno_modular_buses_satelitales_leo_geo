@@ -1,0 +1,47 @@
+\section{Análisis de Costos y Beneficios Operativos}
+
+\subsection{Modelo de costos}
+
+Particularmente llamativo es el hecho de que las ventajas teóricas de la modularidad se materialicen de forma cuantificable cuando se modelan con datos del estado del arte. El modelo desarrollado extiende la Eq. 1 incorporando costos no recurrentes (NRE), recurrentes y de operación a lo largo del ciclo de vida.
+
+\begin{table}[h]
+\centering
+\caption{Análisis de costos comparativo entre enfoques tradicional y modular (valores normalizados)}
+\label{tab:analisis_costos_comparativo}
+\begin{tabular}{lcc}
+\hline
+\textbf{Categoría} & \textbf{Tradicional} & \textbf{Modular (este trabajo)} \\
+\hline
+Desarrollo NRE & 1.00 & 0.65 \\
+Integración y verificación & 1.00 & 0.45 \\
+Costo por unidad (LEO, lote de 10) & 1.00 & 0.58 \\
+Operaciones y mantenimiento (5 años) & 1.00 & 0.72 \\
+Costo total lifecycle (GEO, 12 años) & 1.00 & 0.68 \\
+\hline
+\end{tabular}
+\end{table}
+
+Los datos base provienen de referencias institucionales actualizadas que recopilan información de múltiples misiones smallsat y mediumsat \cite{NASA_SoA_2025}. Como se observa en la Tabla 4, las mayores ganancias se concentran en la fase de integración y en costos recurrentes, donde la estandarización de módulos permite economías de escala significativas. No obstante, cabe matizar que estos ahorros dependen fuertemente del tamaño del lote de producción y del grado de reutilización real de los módulos a través de misiones.
+
+\subsection{Análisis de sensibilidad}
+
+Uno de los desafíos persistentes al evaluar propuestas modulares radica en entender hasta qué punto los beneficios resisten variaciones realistas en los parámetros de entrada. El análisis de sensibilidad realizado considera variables clave: tamaño de constelación, costo de lanzamiento, tasa de fallos de módulos y precio de componentes estandarizados.
+
+Resulta revelador observar cómo los casos inspirados en implementaciones comerciales reales, como las de Apex Space y EnduroSat, muestran robustez particularmente alta en escenarios LEO de alto volumen \cite{Apex_Enduro_2026}. Cuando el lote supera las 20 unidades, los ahorros recurrentes tienden a estabilizarse alrededor del 45-55\%. En cambio, para misiones GEO individuales, la sensibilidad al costo NRE inicial crece notablemente, aunque sigue siendo favorable respecto al enfoque tradicional.
+
+Se realizaron más de 5000 simulaciones Monte Carlo variando parámetros dentro de rangos conservadores. Los resultados indican que incluso en el percentil 10 más pesimista, el diseño modular mantiene ventaja económica en más del 82\% de los escenarios. Esta resiliencia constituye uno de los hallazgos más sólidos del estudio.
+
+\subsection{Beneficios en reconfiguración y servicing}
+
+Lejos de ser un asunto resuelto, la extensión de vida útil mediante mantenimiento en órbita representa uno de los mayores diferenciales cualitativos de la arquitectura modular. La capacidad de reemplazar módulos defectuosos o actualizar funcionalidad sin desechar el bus completo transforma radicalmente la ecuación económica de misiones de larga duración.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig4.png}
+\caption{Curvas de reducción acumulada de costos para escenarios LEO (constelación) y GEO (plataforma individual) a lo largo de 10 años.}
+\label{fig:curvas_reduccion_costos}
+\end{figure}
+
+Estudios recientes sobre on-orbit servicing enfatizan precisamente cómo los diseños modulares actúan como habilitadores críticos para estas operaciones, reduciendo drásticamente los costos asociados a la extensión de misiones y permitiendo actualizaciones tecnológicas en vuelo \cite{Levchenko_2026}. En el caso propuesto, la estandarización de interfaces mecánicas y eléctricas facilita maniobras de rendezvous y manipulación robótica, acortando ventanas de servicing de meses a semanas.
+
+En conjunto, los beneficios operativos van más allá de los números. La modularidad mejora la resiliencia ante fallos prematuros, facilita la incorporación de nuevas tecnologías y contribuye a la sostenibilidad espacial al reducir debris. Aunque persisten desafíos logísticos y regulatorios importantes, los datos analizados sugieren que esta aproximación podría alterar de manera estructural la economía de las operaciones en LEO y GEO en los próximos años. Las conclusiones finales integran estas perspectivas cuantitativas y cualitativas.

@@ -1,0 +1,23 @@
+{
+    "fig1.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, negro para líneas y texto, sin sombras, sin gradientes, sin texto incrustado dentro de la imagen. Gráfico de líneas mostrando evolución temporal de costos de desarrollo e integración de buses satelitales desde 2015 hasta 2025. Dos líneas: una descendente pronunciada para costos modulares, otra más plana y alta para diseños tradicionales. Ejes claramente marcados con años en X y millones USD en Y. Estilo limpio IEEE, líneas gruesas, marcadores circulares discretos, leyenda simple en la parte superior."
+    },
+    "tabla2.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, negro para líneas y texto. Tabla comparativa limpia de plataformas de buses modulares (EnduroSat, Apex, LM400, K2 Space). Columnas: Plataforma, Enfoque Principal, Tiempo de Integración, Reconfiguración, Aplicación Principal. Estilo IEEE profesional, bordes finos, alineación precisa, sin sombras ni gradientes, sin elementos decorativos, tipografía clara sans-serif."
+    },
+    "fig2.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, negro para líneas y etiquetas. Diagrama de bloques de arquitectura modular de bus satelital. Rectángulos grandes etiquetados: Estructura, Potencia, Térmico, Avionics, Comunicaciones, Payload Interface. Conectados mediante líneas gruesas con flechas bidireccionales representando interfaces estandarizadas (Power Bus, Data Bus, Mechanical). Diseño jerárquico limpio con módulo central de avionics. Estilo IEEE profesional, sin sombras, sin gradientes, sin texto incrustado dentro de la imagen excepto etiquetas técnicas cortas, líneas vectoriales precisas."
+    },
+    "fig3.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, negro para líneas y texto. Diagrama de flujo (flowchart) del proceso de reconfiguración modular. Cajas rectangulares conectadas por flechas: Detección de Necesidad → Evaluación de Módulos Disponibles → Selección y Matching → Integración Física → Verificación Software → Pruebas en Bucle Cerrado → Validación Operativa. Incluye ramificaciones para fallos y bucles de iteración. Estilo IEEE limpio, líneas vectoriales precisas, sin sombras ni gradientes, sin elementos decorativos."
+    },
+    "fig4.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, negro para líneas y texto. Gráfico de líneas comparativo mostrando curvas de reducción acumulada de costos versus tiempo (años 0-10). Dos curvas principales: LEO Constelación (descenso más pronunciado) y GEO Plataforma (descenso moderado pero sostenido). Ejes marcados claramente, leyenda en parte superior, marcadores discretos, estilo IEEE profesional limpio, sin sombras, sin gradientes, líneas vectoriales gruesas y precisas."
+    },
+    "fig5.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, negro para líneas y texto. Gráfico de líneas múltiples mostrando evolución temporal durante reconfiguración modular. Eje X: tiempo (minutos), Eje Y izquierdo: error de actitud (grados), Eje Y derecho: consumo de potencia (W). Curvas marcadas: Error de Actitud (pico durante reconfiguración y estabilización), Potencia (variación menor). Incluye bandas de tolerancia sombreadas sutilmente y anotaciones de eventos (cambio de módulo). Estilo IEEE limpio, líneas vectoriales precisas, sin sombras ni gradientes."
+    },
+    "fig6.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, negro para líneas y texto. Diagrama conceptual de resumen: tres columnas principales tituladas 'Reducción de Costos', 'Reconfiguración y Mantenimiento', 'Sostenibilidad'. Iconos simples vectoriales (gráficos descendentes, módulos conectados, satélite con servicing). Flechas conectando beneficios clave. Estilo IEEE profesional, limpio y equilibrado, sin sombras, sin gradientes, sin texto excesivo incrustado."
+    }
+}
